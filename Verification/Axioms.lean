@@ -29,3 +29,27 @@ open NRS3QuantumInformation
 #print axioms HorizonCost.erase_N_bits_cost
 #print axioms HorizonCost.horizonBitEnergy_mono
 #print axioms HorizonCost.horizonBitEnergy_formula
+
+#print axioms BitThreshold.CM_two
+#print axioms BitThreshold.CM_three
+#print axioms BitThreshold.CM_pos_of_four_le
+#print axioms BitThreshold.gate_iff
+#print axioms BitThreshold.bitArea_pos
+#print axioms BitThreshold.bitsAvailable_eq_zero_of_lt
+#print axioms BitThreshold.bitsAvailable_eq_zero_of_gate_closed
+#print axioms BitThreshold.one_le_bitsAvailable_iff
+#print axioms BitThreshold.bitsAvailable_eq_zero_iff
+#print axioms BitThreshold.bitsAvailable_mul
+#print axioms BitThreshold.bitsAvailable_mono
+#print axioms BitThreshold.bitArea_le_iff_entropy
+#print axioms BitThreshold.bitArea_le_sq_iff
+#print axioms BitThreshold.information_boundary
+#print axioms Gnomon.geometricGap_pos_of_four_le
+
+#print axioms GolabGate.gate_iff_sqPi_le
+#print axioms GolabGate.gate_iff_not_stable
+#print axioms GolabGate.allStable_iff_gate_closed
+#print axioms GolabGate.golab_gate
+#print axioms NRS3Golab.sqPi_eq_four
+#print axioms NRS3Golab.stable_iff
+#print axioms NRS3Golab.stable_iff_eq_three
