@@ -20,9 +20,9 @@
 
 ---
 
-> ### 🏛️ Ce qui distingue le dépôt : un pont exact entre le bit de l'horizon et le coût de Landauer
+> ### 🏛️ Ce qui distingue ce dépôt de code : un pont exact entre le bit d'information de l'horizon et le coût de Landauer
 >
-> Le dépôt `nrs3-horizonte-bits` établit combien de bits porte une frontière et que l'entropie du cube de de Sitter les majore. Le dépôt `nrs3-landauer-carnot` établit que perdre de l'entropie coûte de la chaleur. Ce dépôt les relie : le bit de Bekenstein est le quantum d'aire a₀ = 4 ℓ² ln 2, il porte l'entropie ln 2, et l'effacer coûte au moins une unité de Landauer k_B T ln 2. Au bord de l'horizon cosmologique, cette unité vaut ħH ln 2 / 2π.
+> Le dépôt de code `nrs3-horizonte-bits` établit combien de bits porte une frontière et que l'entropie du cube de de Sitter les majore. Le dépôt de code `nrs3-landauer-carnot` établit que perdre de l'entropie coûte de la chaleur. Ce dépôt de code les relie : le bit de Bekenstein est le quantum d'aire a₀ = 4 ℓ² ln 2, il porte l'entropie ln 2, et l'effacer coûte au moins une unité de Landauer k_B T ln 2. Au bord de l'horizon cosmologique, cette unité vaut ħH ln 2 / 2π.
 >
 > <div align="center">
 > <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_quantum_information_master.png"><img src="assets/claro/plaque_quantum_information_master.png" alt="Plaque maîtresse : le bit de l'horizon coûte E_bit = k_B T_GH ln 2 = ħH ln 2 / 2π = H c³ a₀ / (8π G) à effacer" width="860"></picture>
@@ -34,7 +34,7 @@
 >
 > **3 · L'horizon cosmologique fixe la température.** Avec T_GH = ħH / (2π k_B) : Q ≥ N · H c³ a₀ / (8π G), et H c³ a₀ / (8π G) = ħH ln 2 / 2π > 0.
 >
-> **4 · Le seuil du bit.** Pour d ≥ 2, la porte C_M(d) = C_N(d)² − 1 est ouverte si et seulement si d ≥ 4. Une frontière d'aire A porte ⌊A / a₀⌋ bits avec la porte ouverte, aucun sinon ; un bit apparaît si et seulement si d ≥ 4 et a₀ ≤ A.
+> **4 · Le seuil du bit.** Pour d ≥ 2, la porte C_M(d) = C_N(d)² − 1 est ouverte si et seulement si d ≥ 4. Avec la porte ouverte, le nombre de bits d'une frontière d'aire A est la partie entière de A / a₀ ; porte fermée, aucun ; un bit apparaît si et seulement si d ≥ 4 et a₀ ≤ A.
 >
 > **5 · Un seul 4.** Gołąb (π_sq = 4), Ehrenfest (orbite stable si et seulement si d < 4) et la constante de cohérence (C_M(d) > 0 si et seulement si d ≥ 4) portent le même nombre : C_M(d) > 0 si et seulement si π_sq ≤ d.
 >
@@ -54,33 +54,33 @@
 
 ## ⚡ Résumé formel
 
-*Convention : dans `BitErasure`, l'entropie S est mesurée en unités de k_B (donc S(a₀) = ln 2) ; dans `HorizonCost`, k_B, G, ħ, c sont des réels strictement positifs et S(A) = k_B c³ A / (4 G ħ). Dans `BitThreshold` et `GolabGate`, G, ħ, c sont strictement positifs et d ≥ 2 (en d = 0 la formule fermée donne C_M = 1, cas dégénéré sans espace de Hilbert). Dans les deux premiers cas la prémisse de Landauer est notée `hQ` : T · (k_B · entropie perdue) ≤ Q, c'est-à-dire la conclusion du théorème de Landauer.*
+*Convention : dans `BitErasure`, l'entropie S est mesurée en unités de k_B (donc S(a₀) = ln 2) ; dans `HorizonCost`, k_B, G, ħ, c sont des réels strictement positifs et S(A) = k_B c³ A / (4 G ħ). Dans `BitThreshold` et `GolabGate`, G, ħ, c sont strictement positifs et d ≥ 2 (en d = 0 la formule fermée donne C_M = 1, cas dégénéré sans espace de Hilbert). Dans les deux premiers cas la prémisse de Landauer est notée `hQ` : T · k_B · ΔS ≤ Q pour une perte d'entropie ΔS ; c'est la conclusion du théorème de Landauer.*
 
 * **Coupe de frontière.** Une coupe de dy · dz · k bits a l'entropie (dy · dz · k) ln 2 et son effacement coûte k_B T fois cette entropie ; l'entropie du cube de de Sitter la majore dès que 2 ≤ M. Module : [`CutCost.lean`](NRS3QuantumInformation/CutCost.lean) (`erase_eq_kT_entropy`, `one_bit_one_landauer`, `horizon_ge_bits`, `eraseCost_le_horizon`, `landauer_le_cost_le_horizon`).
 * **Quantum d'aire et coût d'un bit.** Pour ℓ ≠ 0, un quantum d'aire porte l'entropie ln 2, et l'effacement de N bits coûte au moins N unités de Landauer. Module : [`BitErasure.lean`](NRS3QuantumInformation/BitErasure.lean) (`bit_entropy_eq_log2`, `bits_of_N_bitAreas`, `erase_bit_costs_landauer`, `erase_N_bits_costs_N_landauer`).
-* **Constante de cohérence.** Copie du fichier `D8_Szego.lean` de `nava-robertson-schrodinger`, qui importe uniquement Mathlib : C_N(d)² en forme fermée en π/(d+1), égal à 1 en d = 2, 3 et strictement supérieur à 1 dès d ≥ 4. Module : [`CoherenceConstant.lean`](NRS3QuantumInformation/CoherenceConstant.lean) (`CoherenceConstantSq_two`, `CoherenceConstantSq_three`, `one_lt_CoherenceConstantSq`, `geometricGap_pos_of_four_le`).
-* **Seuil du bit.** La porte C_M(d) = C_N(d)² − 1 > 0 est ouverte si et seulement si d ≥ 4 ; le nombre de bits d'une frontière d'aire A vaut ⌊A / a₀⌋ avec la porte ouverte, 0 sinon ; seuil en aire, en entropie et en côté. Module : [`BitThreshold.lean`](NRS3QuantumInformation/BitThreshold.lean) (`gate_iff`, `one_le_bitsAvailable_iff`, `bitsAvailable_eq_zero_of_lt`, `bitsAvailable_eq_zero_of_gate_closed`, `bitsAvailable_mul`, `bitArea_le_iff_entropy`, `bitArea_le_sq_iff`, `information_boundary`).
+* **Constante de cohérence.** Copie du fichier `D8_Szego.lean` de `nava-robertson-schrodinger`, qui importe uniquement Mathlib : C_N(d)² en forme fermée, fonction de π/(d + 1) = θ_d ; égal à 1 en d = 2, 3 et strictement supérieur à 1 dès d ≥ 4. Module : [`CoherenceConstant.lean`](NRS3QuantumInformation/CoherenceConstant.lean) (`CoherenceConstantSq_two`, `CoherenceConstantSq_three`, `one_lt_CoherenceConstantSq`, `geometricGap_pos_of_four_le`).
+* **Seuil du bit.** La porte C_M(d) = C_N(d)² − 1 > 0 est ouverte si et seulement si d ≥ 4 ; le nombre de bits d'une frontière d'aire A est la partie entière de A / a₀ avec la porte ouverte, 0 sinon ; seuil en aire, en entropie et en côté. Module : [`BitThreshold.lean`](NRS3QuantumInformation/BitThreshold.lean) (`gate_iff`, `one_le_bitsAvailable_iff`, `bitsAvailable_eq_zero_of_lt`, `bitsAvailable_eq_zero_of_gate_closed`, `bitsAvailable_mul`, `bitArea_le_iff_entropy`, `bitArea_le_sq_iff`, `information_boundary`).
 * **Gołąb : le π du carré.** Copie du fichier de `nrs3-golab`, qui importe uniquement Mathlib : π_sq = 4 pour la norme du carré. Module : [`Golab/Hexagon.lean`](NRS3QuantumInformation/Golab/Hexagon.lean) (`sqPi_eq_four`, `golab_extremes`).
 * **Ehrenfest : la stabilité.** Copie du fichier de `nrs3-golab`, qui importe uniquement Mathlib : orbite circulaire stable si et seulement si d < 4. Module : [`Golab/OrbitStability.lean`](NRS3QuantumInformation/Golab/OrbitStability.lean) (`stable_iff`, `stable_iff_eq_three`).
-* **Le même 4.** La porte est ouverte exactement quand d ≥ π_sq, et exactement quand l'orbite circulaire n'est plus stable. Module : [`GolabGate.lean`](NRS3QuantumInformation/GolabGate.lean) (`gate_iff_sqPi_le`, `gate_iff_not_stable`, `allStable_iff_gate_closed`, `golab_gate`).
+* **Le même nombre 4.** La porte est ouverte exactement quand d ≥ π_sq, et exactement quand l'orbite circulaire n'est plus stable. Module : [`GolabGate.lean`](NRS3QuantumInformation/GolabGate.lean) (`gate_iff_sqPi_le`, `gate_iff_not_stable`, `allStable_iff_gate_closed`, `golab_gate`).
 * **Bit de l'horizon cosmologique.** Avec la température de Gibbons–Hawking, le coût minimal d'un bit vaut H c³ a₀ / (8π G) = ħH ln 2 / 2π. Module : [`HorizonCost.lean`](NRS3QuantumInformation/HorizonCost.lean) (`chain_eq`, `clausius_density`, `erase_bit_costs_horizonBitEnergy`, `erase_N_bits_cost`, `horizonBitEnergy_formula`).
 
 ---
 
-## 🧭 Comment les dépôts se joignent
+## 🧭 Comment les dépôts de code se joignent
 
-Les deux dépôts sources gardent leur propre chaîne de compilation : `nrs3-horizonte-bits` repose sur `nava-robertson-schrodinger` et `nrs3-landauer-carnot` repose sur Physlib, avec deux versions de Lean différentes. Ce dépôt n'importe aucun des deux. Il reprend les mêmes formules sous forme de définitions sur Mathlib, et le lien se lit dans le tableau : même formule, même énoncé. Pour la constante de cohérence et Gołąb, les fichiers sources n'importent que Mathlib : ils sont copiés tels quels, avec leurs déclarations, dans `NRS3QuantumInformation/CoherenceConstant.lean` et `NRS3QuantumInformation/Golab/`.
+Les deux dépôts de code sources gardent leur propre chaîne de compilation : `nrs3-horizonte-bits` repose sur `nava-robertson-schrodinger` et `nrs3-landauer-carnot` repose sur Physlib, avec deux versions de Lean différentes. Ce dépôt de code n'importe aucun des deux. Il reprend les mêmes formules sous forme de définitions sur Mathlib, et le lien se lit dans le tableau : même formule, même énoncé. Pour la constante de cohérence et Gołąb, les fichiers sources n'importent que Mathlib : ils sont copiés tels quels, avec leurs déclarations, dans `NRS3QuantumInformation/CoherenceConstant.lean` et `NRS3QuantumInformation/Golab/`.
 
 | Objet | Dépôt source et déclaration | Ici |
 |:---|:---|:---|
 | Entropie d'une coupe de dy · dz · k bits | `nrs3-horizonte-bits` : `transverseEntropy`, `transverseEntropy_eq_log` | `CutCost.transverseEntropy` |
 | Entropie du cube de de Sitter | `nrs3-horizonte-bits` : `cubeEntropy`, `cubeEntropy_ge_transverseEntropy` | `CutCost.cubeEntropy`, `CutCost.horizon_ge_bits` (avec M à la place du nombre de croisements) |
 | Aire d'un bit : 4 ℓ² ln 2 | `nrs3-horizonte-bits` : `minkowskiFiberArea`, `bekenstein_bit_area_eq_fiber_area` | `BitErasure.bitArea`, `HorizonCost.bitArea` |
-| Landauer : T · k_B · (entropie perdue) ≤ chaleur | `nrs3-landauer-carnot` : `MState.landauer_temperature`, `MState.landauer_bit` | prémisse `hQ` de `BitErasure` et `HorizonCost` |
+| Landauer : T · k_B · ΔS ≤ Q pour une perte d'entropie ΔS | `nrs3-landauer-carnot` : `MState.landauer_temperature`, `MState.landauer_bit` | prémisse `hQ` de `BitErasure` et `HorizonCost` |
 | Constante de cohérence C_N(d)² et positivité dès d ≥ 4 | `nava-robertson-schrodinger` : `Gnomon.CoherenceConstantSq`, `Gnomon.one_lt_CoherenceConstantSq` (`D8_Szego.lean`) | `CoherenceConstant.lean` (copie du fichier) |
 | π_sq = 4 et stabilité d < 4 | `nrs3-golab` : `sqPi_eq_four`, `stable_iff` | `Golab/Hexagon.lean`, `Golab/OrbitStability.lean` (copies des fichiers) |
 
-**Le pont exact.** Les théorèmes du dépôt ont tous la forme : si T · (k_B · S) ≤ Q, où S est l'entropie portée par N quanta d'aire, alors Q ≥ N · (une unité de Landauer). La prémisse `hQ` est précisément la conclusion de `MState.landauer_temperature` pour une perte d'entropie S ; ce théorème est démontré dans `nrs3-landauer-carnot`, sur Physlib. Ici `hQ` est la donnée d'entrée nommée, ce qui garde le dépôt sur Mathlib seul. Le dépôt part du théorème de Landauer et démontre ce qu'il implique pour les bits de l'horizon.
+**Le pont exact.** Les théorèmes du dépôt de code ont tous la forme : si T · (k_B · S) ≤ Q, où S est l'entropie portée par N quanta d'aire, alors Q ≥ N · (une unité de Landauer). La prémisse `hQ` est précisément la conclusion de `MState.landauer_temperature` pour une perte d'entropie S ; ce théorème est démontré dans `nrs3-landauer-carnot`, sur Physlib. Ici `hQ` est la donnée d'entrée nommée, ce qui garde le dépôt de code sur Mathlib seul. Le dépôt de code part du théorème de Landauer et démontre ce qu'il implique pour les bits de l'horizon.
 
 ---
 
@@ -132,17 +132,17 @@ Les deux dépôts sources gardent leur propre chaîne de compilation : `nrs3-hor
 
 ### Étape 5 : Le seuil du bit
 
-> **Proposition 5.1 (la porte et le seuil).** Pour G, ħ, c > 0 et d ≥ 2, avec a₀ = 4 ℓ_P² ln 2 et ℓ_P² = G ħ / c³ : C_M(d) = C_N(d)² − 1 est nul en d = 2, 3 et strictement positif dès d ≥ 4, donc C_M(d) > 0 si et seulement si d ≥ 4. Le nombre de bits d'une frontière d'aire A vaut ⌊A / a₀⌋ si C_M(d) > 0, et 0 sinon. Ainsi : A < a₀ entraîne 0 bit ; d = 2, 3 entraîne 0 bit ; au moins un bit si et seulement si d ≥ 4 et a₀ ≤ A ; pour d ≥ 4, n quanta d'aire portent exactement n bits.
+> **Proposition 5.1 (la porte et le seuil).** Pour G, ħ, c > 0 et d ≥ 2, avec a₀ = 4 ℓ_P² ln 2 et ℓ_P² = G ħ / c³ : C_M(d) = C_N(d)² − 1 est nul en d = 2, 3 et strictement positif dès d ≥ 4, donc C_M(d) > 0 si et seulement si d ≥ 4. Le nombre de bits d'une frontière d'aire A est la partie entière de A / a₀ si C_M(d) > 0, et 0 sinon. Ainsi : A < a₀ entraîne 0 bit ; d = 2, 3 entraîne 0 bit ; au moins un bit si et seulement si d ≥ 4 et a₀ ≤ A ; pour d ≥ 4, n quanta d'aire portent exactement n bits.
 
 <div align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_quantum_information_etape5.png"><img src="assets/claro/plaque_quantum_information_etape5.png" alt="Étape 5 : un bit est disponible si et seulement si d ≥ 4 et a₀ ≤ A ; la porte C_M(d) est nulle en d = 2, 3 et positive dès d ≥ 4" width="860"></picture>
 </div>
 
-*Module formel :* [`BitThreshold.lean`](NRS3QuantumInformation/BitThreshold.lean) (`CM_two`, `CM_three`, `CM_pos_of_four_le`, `gate_iff`, `one_le_bitsAvailable_iff`, `bitsAvailable_mul`, `information_boundary`) et [`CoherenceConstant.lean`](NRS3QuantumInformation/CoherenceConstant.lean) (`CoherenceConstantSq_two`, `CoherenceConstantSq_three`, `one_lt_CoherenceConstantSq`). Démonstration : la porte vient des valeurs de C_N(d)² en d = 2, 3 et de sa positivité dès d ≥ 4 ; le reste est la partie entière de A / a₀. En entropie, a₀ ≤ A équivaut à k_B ln 2 ≤ S(A) (`bitArea_le_iff_entropy`) ; en côté, a₀ ≤ a² équivaut à 2 ℓ_P √(ln 2) ≤ a (`bitArea_le_sq_iff`).
+*Module formel :* [`BitThreshold.lean`](NRS3QuantumInformation/BitThreshold.lean) (`CM_two`, `CM_three`, `CM_pos_of_four_le`, `gate_iff`, `one_le_bitsAvailable_iff`, `bitsAvailable_mul`, `information_boundary`) et [`CoherenceConstant.lean`](NRS3QuantumInformation/CoherenceConstant.lean) (`CoherenceConstantSq_two`, `CoherenceConstantSq_three`, `one_lt_CoherenceConstantSq`). Démonstration : la porte vient des valeurs de C_N(d)² en d = 2, 3 et de sa positivité dès d ≥ 4 ; le reste est la partie entière de A / a₀. En entropie, pour k_B > 0, a₀ ≤ A équivaut à k_B ln 2 ≤ S(A) (`bitArea_le_iff_entropy`) ; en côté, pour a ≥ 0, a₀ ≤ a² équivaut à 2 ℓ_P √(ln 2) ≤ a (`bitArea_le_sq_iff`).
 
 ### Étape 6 : Gołąb et la porte
 
-> **Proposition 6.1 (le même 4).** Pour d ≥ 2 : C_M(d) > 0 si et seulement si π_sq ≤ d, où π_sq = 4 est le demi-périmètre du cercle unité de la norme du carré. Pour une orbite circulaire (k > 0, r₀ > 0, L² = k r₀^(4−d)) : C_M(d) > 0 si et seulement si G'(r₀) n'est pas strictement négatif, c'est-à-dire si l'orbite n'est pas stable. Pour d ≥ 3 : toutes les orbites circulaires sont stables si et seulement si la porte est fermée, c'est-à-dire d = 3.
+> **Proposition 6.1 (le même nombre 4).** Pour d ≥ 2 : C_M(d) > 0 si et seulement si π_sq ≤ d, où π_sq = 4 est le demi-périmètre du cercle unité de la norme du carré. Pour une orbite circulaire (k > 0, r₀ > 0, L² = k r₀^(4−d)) : C_M(d) > 0 si et seulement si G'(r₀) n'est pas strictement négatif, c'est-à-dire si l'orbite n'est pas stable. Pour d ≥ 3 : toutes les orbites circulaires sont stables si et seulement si la porte est fermée, c'est-à-dire d = 3.
 
 <div align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oscuro/plaque_quantum_information_etape6.png"><img src="assets/claro/plaque_quantum_information_etape6.png" alt="Étape 6 : la porte C_M(d) est positive si et seulement si π_sq ≤ d, et si et seulement si l'orbite circulaire n'est pas stable" width="860"></picture>
@@ -168,12 +168,12 @@ Les deux dépôts sources gardent leur propre chaîne de compilation : `nrs3-hor
 
 ### Portée
 
-* **Entrée.** Le théorème de Landauer entre par la prémisse nommée `hQ` : T · (k_B · entropie perdue) ≤ Q. Sa démonstration est `MState.landauer_temperature`, dans `nrs3-landauer-carnot`.
+* **Entrée.** Le théorème de Landauer entre par la prémisse nommée `hQ` : T · k_B · ΔS ≤ Q pour une perte d'entropie ΔS. Sa démonstration est `MState.landauer_temperature`, dans `nrs3-landauer-carnot`.
 * **Température.** T_GH = ħH / (2π k_B), la température de Gibbons–Hawking, est la définition qui fixe l'échelle thermique de l'horizon dans le module `HorizonCost`.
 * **Énoncé général.** Les théorèmes sont des identités et des inégalités sur les réels ; ils ne contiennent aucune valeur numérique de H, G, ħ, c ou k_B.
 * **Indépendance.** Les modules du pont (`CutCost`, `BitErasure`, `HorizonCost`) ne s'importent pas entre eux : chacun porte ses propres définitions, avec le même nom pour la même quantité. `BitThreshold` réutilise `HorizonCost.bitArea` et `CoherenceConstant`.
 * **Seuil.** Le nombre de bits `bitsAvailable` est une définition : plancher de A / a₀ avec la porte C_M(d) > 0 ouverte, zéro sinon. Les théorèmes décrivent ce que cette définition entraîne ; ils ne démontrent pas que la porte C_M(d) > 0 soit la condition physique d'existence de l'information.
-* **Le même 4.** `GolabGate` démontre des équivalences entre prédicats déjà démontrés (π_sq ≤ d, d < 4 pour l'orbite, C_M(d) > 0). Elles ne supposent aucun lien physique entre la géométrie du carré, la mécanique d'Ehrenfest et la cohérence.
+* **Le même nombre 4.** `GolabGate` démontre des équivalences entre prédicats déjà démontrés (π_sq ≤ d, d < 4 pour l'orbite, C_M(d) > 0). Elles ne supposent aucun lien physique entre la géométrie du carré, la mécanique d'Ehrenfest et la cohérence.
 * **Copies.** `CoherenceConstant.lean` et `Golab/` sont des copies fidèles de fichiers sources qui importent uniquement Mathlib.
 
 ---
@@ -184,7 +184,7 @@ Les deux dépôts sources gardent leur propre chaîne de compilation : `nrs3-hor
 * [`nrs3-landauer-carnot`](https://github.com/naype888-cloud/nrs3-landauer-carnot) : le second principe comme borne spectrale ; source de la prémisse de Landauer de l'étape 3.
 * [`nrs3-golab`](https://github.com/naype888-cloud/nrs3-golab) : le π d'un plan normé et la stabilité d'Ehrenfest ; source de l'étape 6.
 * [`nava-robertson-schrodinger`](https://github.com/naype888-cloud/nava-robertson-schrodinger) : la constante de cohérence C_N(d) ; source de la porte de l'étape 5.
-* [`nrs3-quantum-information`](https://github.com/naype888-cloud/nrs3-quantum-information) : ce dépôt, le pont et le seuil sur Mathlib seul.
+* [`nrs3-quantum-information`](https://github.com/naype888-cloud/nrs3-quantum-information) : ce dépôt de code, le pont et le seuil sur Mathlib seul.
 
 ---
 
@@ -202,7 +202,7 @@ Les deux dépôts sources gardent leur propre chaîne de compilation : `nrs3-hor
 
 ## 🛠️ Compilation et vérification
 
-Lean v4.35.0, Mathlib v4.35.0. Depuis la racine du dépôt :
+Lean v4.35.0, Mathlib v4.35.0. Depuis la racine du dépôt de code :
 
 ```bash
 lake build

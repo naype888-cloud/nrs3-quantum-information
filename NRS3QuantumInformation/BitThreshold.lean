@@ -157,7 +157,7 @@ theorem bitArea_le_sq_iff {G hbar c : ℝ} (hG : 0 < G) (hhb : 0 < hbar) (hc : 0
   rw [hs]
   exact sq_le_sq₀ (by positivity) ha
 
-/-- **Total information boundaries.** Pour `d ≥ 2` et une frontière d'aire `A` :
+/-- **Frontières de l'information.** Pour `d ≥ 2` et une frontière d'aire `A` :
 (i) sous l'aire du bit, zéro bit ; (ii) en `d = 2, 3`, zéro bit ; (iii) un bit est disponible si et
 seulement si `d ≥ 4` et `4 ℓ_P² log 2 ≤ A` ; (iv) `n` aires de bit portent `n` bits dès `d ≥ 4`. -/
 theorem information_boundary {G hbar c : ℝ} (hG : 0 < G) (hhb : 0 < hbar) (hc : 0 < c)
