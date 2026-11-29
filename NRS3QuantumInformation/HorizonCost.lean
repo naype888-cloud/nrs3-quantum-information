@@ -10,7 +10,7 @@ import Mathlib
 
 Constantes `k_B, G, ħ, c > 0`, `H > 0`. Entropie `S(A) = k_B c³ A / (4 G ħ)`, aire d'un bit
 `a₀ = 4 ℓ_P² log 2` avec `ℓ_P² = G ħ / c³` (donc `S(a₀) = k_B log 2`), température de
-Gibbons–Hawking `T = ħ H / (2 π k_B)`. Même hypothèse `hQ` (Landauer–Clausius) que `BitErasure`.
+Gibbons–Hawking `T = ħ H / (2 π k_B)`. Même prémisse `hQ` (Landauer–Clausius) que `BitErasure`.
 
 ## Main results
 

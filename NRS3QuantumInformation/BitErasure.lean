@@ -12,9 +12,9 @@ Le bit de Bekenstein est le quantum d'aire `bitArea = 4 ℓ² log 2` (même form
 `minkowskiFiberArea` de `nrs3-horizonte-bits`) ; l'entropie de Bekenstein–Hawking en unités de
 `k_B` est `A / (4 ℓ²)`, donc un bit porte exactement `log 2`.
 
-L'hypothèse `hQ` est le principe de Landauer sous forme de Clausius : la chaleur `Q` cédée au bain
+La prémisse `hQ` est le principe de Landauer sous forme de Clausius : la chaleur `Q` cédée au bain
 vérifie `T · (k_B · entropie perdue) ≤ Q`. C'est la conclusion de `MState.landauer_temperature`
-(`nrs3-landauer-carnot`), prise ici comme donnée pour ne dépendre que de Mathlib.
+(`nrs3-landauer-carnot`) ; elle est la donnée d'entrée des théorèmes, ce qui garde le module sur Mathlib seul.
 
 ## Main results
 
