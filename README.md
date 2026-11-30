@@ -71,6 +71,10 @@
 
 Les deux dépôts de code sources gardent leur propre chaîne de compilation : `nrs3-horizonte-bits` repose sur `nava-robertson-schrodinger` et `nrs3-landauer-carnot` repose sur Physlib, avec deux versions de Lean différentes. Ce dépôt de code n'importe aucun des deux. Il reprend les mêmes formules sous forme de définitions sur Mathlib, et le lien se lit dans le tableau : même formule, même énoncé. Pour la constante de cohérence et Gołąb, les fichiers sources n'importent que Mathlib : ils sont copiés tels quels, avec leurs déclarations, dans `NRS3QuantumInformation/CoherenceConstant.lean` et `NRS3QuantumInformation/Golab/`.
 
+<details>
+<summary><b>🧭 Comment les dépôts de code se joignent (6 lignes) — <i>Cliquer pour déplier</i></b></summary>
+<br>
+
 | Objet | Dépôt source et déclaration | Ici |
 |:---|:---|:---|
 | Entropie d'une coupe de dy · dz · k bits | `nrs3-horizonte-bits` : `transverseEntropy`, `transverseEntropy_eq_log` | `CutCost.transverseEntropy` |
@@ -79,6 +83,8 @@ Les deux dépôts de code sources gardent leur propre chaîne de compilation : `
 | Landauer : T · k_B · ΔS ≤ Q pour une perte d'entropie ΔS | `nrs3-landauer-carnot` : `MState.landauer_temperature`, `MState.landauer_bit` | prémisse `hQ` de `BitErasure` et `HorizonCost` |
 | Constante de cohérence C_N(d)² et positivité dès d ≥ 4 | `nava-robertson-schrodinger` : `Gnomon.CoherenceConstantSq`, `Gnomon.one_lt_CoherenceConstantSq` (`D8_Szego.lean`) | `CoherenceConstant.lean` (copie du fichier) |
 | π_sq = 4 et stabilité d < 4 | `nrs3-golab` : `sqPi_eq_four`, `stable_iff` | `Golab/Hexagon.lean`, `Golab/OrbitStability.lean` (copies des fichiers) |
+
+</details>
 
 **Le pont exact.** Les théorèmes du dépôt de code ont tous la forme : si T · (k_B · S) ≤ Q, où S est l'entropie portée par N quanta d'aire, alors Q ≥ N · (une unité de Landauer). La prémisse `hQ` est précisément la conclusion de `MState.landauer_temperature` pour une perte d'entropie S ; ce théorème est démontré dans `nrs3-landauer-carnot`, sur Physlib. Ici `hQ` est la donnée d'entrée nommée, ce qui garde le dépôt de code sur Mathlib seul. Le dépôt de code part du théorème de Landauer et démontre ce qu'il implique pour les bits de l'horizon.
 
@@ -154,6 +160,10 @@ Les deux dépôts de code sources gardent leur propre chaîne de compilation : `
 
 ## 📚 Catalogue des modules Lean
 
+<details>
+<summary><b>📚 Catalogue des modules Lean (9 lignes) — <i>Cliquer pour déplier</i></b></summary>
+<br>
+
 | Module | Théorème principal | Signification | `0 sorry` |
 |:---|:---|:---|:---:|
 | [`CutCost.lean`](NRS3QuantumInformation/CutCost.lean) | `eraseCost_le_horizon` | coût d'une coupe ≤ k_B T fois l'entropie du cube | ✅ |
@@ -165,6 +175,8 @@ Les deux dépôts de code sources gardent leur propre chaîne de compilation : `
 | [`Golab/OrbitStability.lean`](NRS3QuantumInformation/Golab/OrbitStability.lean) | `stable_iff` | orbite circulaire stable si et seulement si d < 4 | ✅ |
 | [`GolabGate.lean`](NRS3QuantumInformation/GolabGate.lean) | `golab_gate` | C_M(d) > 0 si et seulement si π_sq ≤ d si et seulement si orbite instable | ✅ |
 | [`Verification/Axioms.lean`](Verification/Axioms.lean) | `#print axioms` des 47 énoncés | seuls `propext`, `Classical.choice`, `Quot.sound` | ✅ |
+
+</details>
 
 ### Portée
 
@@ -190,6 +202,10 @@ Les deux dépôts de code sources gardent leur propre chaîne de compilation : `
 
 ## ⏱️ Chronologie
 
+<details>
+<summary><b>⏱️ Chronologie (5 lignes) — <i>Cliquer pour déplier</i></b></summary>
+<br>
+
 | Année | Résultat | Étape |
 |:---|:---|:---:|
 | 2026 | `nrs3-landauer-carnot` : Landauer sur Physlib | 3 |
@@ -197,6 +213,8 @@ Les deux dépôts de code sources gardent leur propre chaîne de compilation : `
 | 2026 | `nrs3-golab` : π_sq = 4 et stabilité d < 4 | 6 |
 | 2026 | `nrs3-quantum-information` : le pont sur Mathlib seul | 1 à 4 |
 | 2026 | `nrs3-quantum-information` : le seuil du bit et la porte de Gołąb | 5, 6 |
+
+</details>
 
 ---
 
