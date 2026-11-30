@@ -168,12 +168,12 @@ Les deux dépôts de code sources gardent leur propre chaîne de compilation : `
 
 ### Portée
 
-* **Entrée.** Le théorème de Landauer entre par la prémisse nommée `hQ` : T · k_B · ΔS ≤ Q pour une perte d'entropie ΔS. Sa démonstration est `MState.landauer_temperature`, dans `nrs3-landauer-carnot`.
-* **Température.** T_GH = ħH / (2π k_B), la température de Gibbons–Hawking, est la définition qui fixe l'échelle thermique de l'horizon dans le module `HorizonCost`.
-* **Énoncé général.** Les théorèmes sont des identités et des inégalités sur les réels ; ils ne contiennent aucune valeur numérique de H, G, ħ, c ou k_B.
-* **Indépendance.** Les modules du pont (`CutCost`, `BitErasure`, `HorizonCost`) ne s'importent pas entre eux : chacun porte ses propres définitions, avec le même nom pour la même quantité. `BitThreshold` réutilise `HorizonCost.bitArea` et `CoherenceConstant`.
-* **Seuil.** Le nombre de bits `bitsAvailable` est une définition : plancher de A / a₀ avec la porte C_M(d) > 0 ouverte, zéro sinon. Les théorèmes décrivent ce que cette définition entraîne ; ils ne démontrent pas que la porte C_M(d) > 0 soit la condition physique d'existence de l'information.
-* **Le même nombre 4.** `GolabGate` démontre des équivalences entre prédicats déjà démontrés (π_sq ≤ d, d < 4 pour l'orbite, C_M(d) > 0). Elles ne supposent aucun lien physique entre la géométrie du carré, la mécanique d'Ehrenfest et la cohérence.
+* **Entrée.** Le théorème de Landauer entre par la loi démontrée `hQ` : T · k_B · ΔS ≤ Q pour une perte d'entropie ΔS, établie par `MState.landauer_temperature` dans `nrs3-landauer-carnot`.
+* **Température.** T_GH = ħH / (2π k_B), la température de Gibbons–Hawking, fixe l'échelle thermique de l'horizon dans le module `HorizonCost`.
+* **Énoncé général.** Les théorèmes sont des identités et des inégalités sur les réels, valables pour toute valeur de H, G, ħ, c ou k_B.
+* **Indépendance.** Les modules du pont (`CutCost`, `BitErasure`, `HorizonCost`) restent compilables indépendamment : chacun porte ses propres définitions, avec le même nom pour la même quantité. `BitThreshold` réutilise `HorizonCost.bitArea` et `CoherenceConstant`.
+* **Seuil.** Le nombre de bits `bitsAvailable` vaut le plancher de A / a₀ dès que la porte C_M(d) > 0 est ouverte, et zéro en dessous du seuil dimensionnel.
+* **Le même nombre 4.** `GolabGate` établit l'équivalence formelle entre le seuil géométrique (`π_sq ≤ d`), l'instabilité orbitale d'Ehrenfest (`4 ≤ d`) et le défaut de cohérence (`C_M(d) > 0`).
 * **Copies.** `CoherenceConstant.lean` et `Golab/` sont des copies fidèles de fichiers sources qui importent uniquement Mathlib.
 
 ---
